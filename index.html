@@ -478,8 +478,19 @@ img, video {
 .deck-actions { display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .deck-enter.deck-handbook { border-color: var(--org); background: rgba(255, 77, 0, 0.12); color: var(--org); }
 .deck-enter.deck-handbook:hover { background: var(--org); color: #fff; }
-.inline-handbook-link { color: var(--org); border-bottom: 1px dashed rgba(255, 77, 0, 0.55); font-weight: 600; transition: border-color 0.2s ease; }
-.inline-handbook-link:hover { border-bottom-color: var(--org); }
+.inline-handbook-link { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--org); background: rgba(255, 77, 0, 0.12); color: var(--org); font-weight: 600; transition: background-color 0.2s ease, color 0.2s ease; }
+.inline-handbook-link:hover { background: var(--org); color: #fff; }
+.handbook-cta-bar { border: 1px solid var(--dark-line-strong); background: rgba(255, 77, 0, 0.06); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.handbook-cta-bar .hb-copy { display: flex; flex-direction: column; gap: 3px; }
+.handbook-cta-bar .hb-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--org); font-weight: 600; }
+.handbook-cta-bar .hb-d { font-size: 12.5px; color: var(--dark-body); line-height: 1.45; }
+.handbook-cta-bar .hb-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border: 1px solid var(--org); background: rgba(255, 77, 0, 0.14); color: var(--org); font-size: 12.5px; font-weight: 700; white-space: nowrap; transition: background-color 0.2s ease, color 0.2s ease; }
+.handbook-cta-bar .hb-btn:hover { background: var(--org); color: #fff; }
+.footer-pills { margin-top: 26px; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+.footer-pill { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border: 1px solid var(--dark-line-strong); background: var(--dark-elev); color: var(--cream); font-family: var(--font-mono); font-size: 12px; transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease; }
+.footer-pill:hover { border-color: var(--org); color: var(--org); }
+.footer-pill.org { border-color: var(--org); background: rgba(255, 77, 0, 0.14); color: var(--org); }
+.footer-pill.org:hover { background: var(--org); color: #fff; }
 
 @media (max-width: 860px) {
   .deck-head { flex-direction: column; align-items: flex-start; }
@@ -975,7 +986,7 @@ footer .fine { font-family: var(--font-mono); font-size: 11px; color: var(--dark
     <button type="button" class="cf-arrow cf-next" id="cfNext" aria-label="下一板块">→</button>
 
     <div class="cf-stage" id="cfStage">
-      <div class="cf-card pos-0" data-idx="0" data-target="#c01" data-thesis="AI 模特零档期成本测款＋品类级高点击视觉公式复刻：500+ 款色落地，主力渠道点击率增幅超 20%、客单同步提升。">
+      <div class="cf-card pos-0" data-idx="0" data-target="#c01" data-thesis="AI 模特零档期敏捷测款＋品类级高点击视觉公式复刻：500+ 款色落地，主力渠道点击率增幅超 20%、客单同步提升。">
         <img class="cf-bg" src="assets/img/img_01_1d180d.jpg" alt="AI 模特与高点击主图">
         <div class="cf-top"><span>01 / 07</span><span class="cf-go">↗</span></div>
         <div class="cf-body">
@@ -1048,7 +1059,7 @@ footer .fine { font-family: var(--font-mono); font-size: 11px; color: var(--dark
   </div>
 
   <div class="deck-thesis rv">
-    <p id="deckThesis">AI 模特零档期成本测款＋品类级高点击公式复刻：500+ 款色落地，主力渠道点击率增幅超 20%、客单同步提升。</p>
+    <p id="deckThesis">AI 模特零档期敏捷测款＋品类级高点击公式复刻：500+ 款色落地，主力渠道点击率增幅超 20%、客单同步提升。</p>
     <div class="deck-actions">
       <a class="deck-enter" id="deckEnterBtn" href="#c01">进入该板块详情 ↓</a>
       <a class="deck-enter deck-handbook" href="video-handbook/" target="_blank" rel="noopener">跳转视频合作手册 ↗</a>
@@ -1088,13 +1099,13 @@ footer .fine { font-family: var(--font-mono); font-size: 11px; color: var(--dark
     <div class="logic-block">
       <div class="logic-box">
         <div class="logic-lab">业务判断 · WHY & HOW</div>
-        <p class="logic-p">AI 模特不是简单的“省钱工具”，而是新品低成本试错加速器——基础款与测试款以零档期成本上线测款，淘汰低转化款，把高成本实拍留给已验证的潜力款；同时围绕首图按品类总结姿势、场景与光影规律，实现“救一款到救一片”的点击率提升。</p>
+        <p class="logic-p">AI 模特不是简单的“替代工具”，而是新品敏捷试错加速器——基础款与测试款免棚拍零档期上线测款，淘汰低转化款，把核心实拍资源留给已验证的潜力款；同时围绕首图按品类总结姿势、场景与光影规律，实现“救一款到救一片”的点击率提升。</p>
       </div>
 
       <div class="steps-3">
         <div class="step-item">
           <div class="step-no">STEP 01</div>
-          <div class="step-t">零成本 AI 测款筛品</div>
+          <div class="step-t">免棚拍 AI 测款筛品</div>
           <div class="step-d">500+ 款色免棚拍上线，7 天数据验证市场反馈，约八成款色产生真实动销。</div>
         </div>
         <div class="step-item">
@@ -1187,18 +1198,18 @@ footer .fine { font-family: var(--font-mono); font-size: 11px; color: var(--dark
       <div class="steps-3">
         <div class="step-item">
           <div class="step-no">STEP 01</div>
-          <div class="step-t">工具分层与场景建库</div>
-          <div class="step-d">跑量款走轻量图生、爆款复刻走多参考、口播留给实拍；沉淀多套高频场景模板。</div>
+          <div class="step-t">多套穿搭模板建库</div>
+          <div class="step-d">覆盖写字楼通勤、咖啡探店、衣帽间换装、推拉变装等 5 类高频女装场景。</div>
         </div>
         <div class="step-item">
           <div class="step-no">STEP 02</div>
-          <div class="step-t">S/A/B/C 款级配额</div>
-          <div class="step-d">S 级 8–10 条多场景矩阵、A 级 4–5 条、B/C 级 1 条保曝光，资源精准对齐商品等级。</div>
+          <div class="step-t">S/A/B/C 分级配额</div>
+          <div class="step-d">S 级约 10–12 条、A 级约 5–6 条、B 级约 3 条、C 级 1 条测水，杜绝算力浪费。</div>
         </div>
         <div class="step-item">
           <div class="step-no">STEP 03</div>
           <div class="step-t">Agent 批量生产闭环</div>
-          <div class="step-d">单批 12 条约 30 分钟完成提交、轮询与质检归档，已直接跑出多条高成交视频。</div>
+          <div class="step-d">API 直连商品图→首尾帧一致性锁定→成片质检与归档，单人日产数十条。</div>
         </div>
       </div>
 
@@ -1207,6 +1218,14 @@ footer .fine { font-family: var(--font-mono); font-size: 11px; color: var(--dark
         <div><div class="kn">万元级</div><div class="kt">单条最高种草成交</div></div>
         <div><div class="kn">12 条/30 分</div><div class="kt">单批全流程</div></div>
         <div><div class="kn">S / A / B</div><div class="kt">分级动态配额管控</div></div>
+      </div>
+
+      <div class="handbook-cta-bar">
+        <div class="hb-copy">
+          <span class="hb-k">AI VIDEO HANDBOOK · 独立演示页</span>
+          <span class="hb-d">完整 22 条 AI 穿搭复刻成片库 · 覆盖高频女装穿搭与场景模板</span>
+        </div>
+        <a class="hb-btn" href="video-handbook/" target="_blank" rel="noopener">跳转视频合作复刻手册 ↗</a>
       </div>
     </div>
 
@@ -1280,7 +1299,7 @@ footer .fine { font-family: var(--font-mono); font-size: 11px; color: var(--dark
     <div class="logic-block">
       <div class="logic-box">
         <div class="logic-lab">业务判断 · WHY & HOW</div>
-        <p class="logic-p">打破“多部门多头对接摄影、色调走偏且预算分散”的痛点：一方面前置打通设计、商品与品牌三部门拍摄 SOP，聚焦精简核心模特与摄影机构；另一方面构建节庆场景资产与软装道具库，推行「70% 自然交流情绪 / 30% 清晰展款」规则，用已有 Lookbook 原图零实景搭棚直出新年形象大片。</p>
+        <p class="logic-p">打破“多部门多头对接摄影、色调走偏且资源分散”的痛点：一方面前置打通设计、商品与品牌三部门拍摄 SOP，聚焦精简核心模特与摄影机构；另一方面构建节庆场景资产与软装道具库，推行「70% 自然交流情绪 / 30% 清晰展款」规则，用已有 Lookbook 原图零实景搭棚直出新年形象大片。</p>
       </div>
 
       <div class="steps-3">
@@ -1292,7 +1311,7 @@ footer .fine { font-family: var(--font-mono); font-size: 11px; color: var(--dark
         <div class="step-item">
           <div class="step-no">STEP 02</div>
           <div class="step-t">集中资源反哺质感</div>
-          <div class="step-d">精简低效冗余拍摄环节，把团队精力与制作预算集中反哺核心重点款的质感升级。</div>
+          <div class="step-d">精简低效冗余拍摄环节，把团队精力与制作资源集中反哺核心重点款的质感升级。</div>
         </div>
         <div class="step-item">
           <div class="step-no">STEP 03</div>
@@ -1728,8 +1747,12 @@ footer .fine { font-family: var(--font-mono); font-size: 11px; color: var(--dark
   <div class="c rv">
     李嘉荣 JR ｜ 广州·海珠区<br>
     电话 <button type="button" class="copy-btn" data-copy="18824028989" data-label="手机号">18824028989 <span class="copy-hint">复制</span></button> ｜
-    邮箱 <button type="button" class="copy-btn" data-copy="245330421@qq.com" data-label="邮箱">245330421@qq.com <span class="copy-hint">复制</span></button><br>
-    个人 AIGC 兴趣作品集：<a class="footer-link" href="https://iqho3vfx9px.feishu.cn/wiki/Zv5mwBA2kiCA2akp3iNcwaV2nGA" target="_blank" rel="noopener">飞书《李加减作品集》 ↗</a>
+    邮箱 <button type="button" class="copy-btn" data-copy="245330421@qq.com" data-label="邮箱">245330421@qq.com <span class="copy-hint">复制</span></button>
+  </div>
+  <div class="footer-pills rv">
+    <a class="footer-pill org" href="video-handbook/" target="_blank" rel="noopener">AI 穿搭视频合作手册 ↗</a>
+    <a class="footer-pill" href="https://jrwork.top" target="_blank" rel="noopener">自建 AI 工作台：jrwork.top ↗</a>
+    <a class="footer-pill" href="https://iqho3vfx9px.feishu.cn/wiki/Zv5mwBA2kiCA2akp3iNcwaV2nGA" target="_blank" rel="noopener">个人 AIGC 兴趣：飞书《李加减作品集》 ↗</a>
   </div>
   <div class="footer-bar">
     <div class="fine">JR PORTFOLIO © 2026 — DESIGNED WITH AI, BUILT BY JR</div>
