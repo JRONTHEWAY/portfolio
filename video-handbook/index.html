@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="面向服装品牌与内容团队的AI穿搭视频案例库，收录自有商品成片。">
+<title>AI 穿搭视频案例库 · 招商版</title>
+<style>
+:root{color-scheme:light;--paper:#f7f4ee;--white:#fffdfa;--ink:#24231e;--muted:#635d53;--line:#ddd3c4;--gold:#8f4826;--soft:#f1e7d8;--green:#425c49;--dark:#302e25}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.66 "Microsoft YaHei","PingFang SC","Segoe UI",sans-serif}
+h1,h2,h3,p,figure{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,video:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.wrap{width:min(1080px,calc(100% - 56px));margin:auto}
+.mast{min-height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:14px;font-weight:800}.nav{display:flex;gap:18px;color:var(--muted);font-size:13px}.nav a:hover{color:var(--gold)}
+.hero{padding:30px 0 18px;display:grid;grid-template-columns:minmax(300px,1.15fr) minmax(270px,1fr);align-items:center;gap:34px}
+h1{font-size:clamp(34px,4.6vw,55px);line-height:1.13;letter-spacing:-.045em}
+.lead{margin:13px 0 15px;color:var(--muted);max-width:490px}.action{display:inline-block;padding:7px 13px;border-radius:6px;background:var(--dark);color:#fff9ee;font-weight:700;font-size:13px}
+.feature{padding:10px;background:var(--white);border:1px solid var(--line);border-radius:11px}
+.feature-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.feature-link{display:block;position:relative;overflow:hidden;isolation:isolate;aspect-ratio:4/5;border:0;border-radius:6px;background:var(--dark);text-align:left;color:#fff;padding:0}
+.feature-link img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2}
+.feature-link::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,#16110dd7);z-index:-1}
+.feature-label{position:absolute;bottom:9px;left:9px;right:9px;display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:12px;font-weight:700}
+.play-dot,.tap-play{display:grid;place-items:center;background:#fff7e7;color:#4e3729;border:0;border-radius:50%;width:27px;height:27px;flex:none}
+.play-dot::before,.tap-play::before{content:"";width:0;height:0;margin-left:2px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid currentColor}
+.stat{padding:10px 13px;border:1px solid var(--line);border-radius:7px;background:var(--soft);display:flex;align-items:baseline;gap:8px;color:var(--muted);font-size:13px}.stat b{font-size:20px;color:var(--gold)}
+.section{margin-top:24px;scroll-margin-top:12px}.section h2{font-size:22px;letter-spacing:-.02em;line-height:1.3}.section-lead{margin:5px 0 11px;color:var(--muted);font-size:13px}
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.block{padding:10px 12px;background:var(--white);border:1px solid var(--line);border-radius:8px}.block h3{font-size:14px}.block p{margin-top:3px;font-size:13px;color:var(--muted)}
+.application{border-top:1px solid var(--line);padding:8px 3px 0}.application h3{color:var(--gold);font-size:14px}.application p{color:var(--muted);font-size:13px;margin-top:3px}
+.group-list{display:grid;gap:8px;margin-bottom:24px}.group{background:#f4ede2;border:1px solid var(--line);border-radius:9px}
+.group-heading{display:flex;align-items:baseline;gap:8px;padding:9px 13px}
+.group-heading h3{font-size:16px;line-height:1.35;font-weight:800}
+.group-note{margin-left:auto;font-weight:400;color:var(--muted);font-size:12px}
+.cards{padding:0 8px 8px;display:grid;gap:8px}.case{display:grid;grid-template-columns:326px minmax(0,1fr);gap:17px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:10px}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0}
+.clip{min-width:0}.clip figcaption{text-align:center;font-size:12px;font-weight:700;margin-top:4px;color:var(--green)}
+.clip:first-child figcaption{color:var(--muted)}
+.media{position:relative;min-width:0}.preview{width:100%;height:185px;display:block;object-fit:contain;background:#211c17;border-radius:6px}
+.tap-play{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:35px;height:35px;box-shadow:0 2px 6px #18130e45}
+.scene{color:var(--green);font-weight:700;font-size:12px}.case h3{margin-top:3px;font-size:18px;line-height:1.35}
+.case-copy,.fit{margin-top:5px;font-size:13px;color:var(--muted);max-width:680px}.fit b{color:var(--gold);font-weight:700;margin-right:6px}
+@media(max-width:760px){.wrap{width:calc(100% - 30px)}.hero{gap:18px;padding-top:22px}.case{grid-template-columns:272px minmax(0,1fr)}.preview{height:166px}}
+@media(max-width:580px){.mast{min-height:49px}.nav{gap:9px;font-size:11px}.brand{font-size:12px}.hero{grid-template-columns:1fr;gap:14px}.feature-link{max-height:156px}.blocks{grid-template-columns:1fr;gap:5px}.section{margin-top:20px}.case{grid-template-columns:minmax(0,1fr);gap:9px;padding:7px}.preview{height:164px}.case h3{font-size:15px}.case-copy,.fit{font-size:12px}.media:not(.has-played)>.tap-play{display:grid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast">
+  <b class="brand">AI 穿搭视频案例库</b>
+  <nav class="nav" aria-label="页内导航"><a href="../" style="color:var(--gold);font-weight:700;">← 返回作品集</a><a href="#value">制作能力</a><a href="#uses">使用场景</a><a href="#cases">实际成片</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <h1>从商品图到<br>场景化穿搭视频</h1>
+      <p class="lead">上新需要看清商品，日常种草又需要持续更新。用已有商品模特图，把版型、衣长、面料和搭配关系做成完整短片。逛店、通勤和出行可以用不同场景表达，减少每换一次背景就重新约拍、搭景和补拍的工作。</p>
+      <a class="action" href="#cases">查看实际成片</a>
+    </div>
+    <figure class="feature" aria-label="代表案例">
+      <div class="feature-pair">
+        <button class="feature-link" type="button" data-case="1"><span class="feature-label">裙装细节<span class="play-dot" aria-hidden="true"></span></span></button>
+        <button class="feature-link" type="button" data-case="6"><span class="feature-label">咖啡馆外摆<span class="play-dot" aria-hidden="true"></span></span></button>
+      </div>
+    </figure>
+  </div>
+  <div class="stat"><b>22</b><span>条自有商品的可播放成片</span></div>
+
+  <section class="section" id="value" aria-labelledby="value-title">
+    <h2 id="value-title">商品呈现、场景复用与制作效率</h2>
+    <p class="section-lead">从现有商品图出发，先想清观众要看清什么，再决定景别和动作。</p>
+    <div class="blocks">
+      <article class="block"><h3>把版型和细节拍清楚</h3><p>用全身镜头说明衣长和比例，再让近景停在腰线、扣位、裙褶或面料上。观众能同时看到整套穿法和商品细节。</p></article>
+      <article class="block"><h3>让穿搭有具体的使用场景</h3><p>同类商品可以分别放到店外、走廊或候机区。同一套搭配换一个使用情境，就能服务不同的上新内容。</p></article>
+      <article class="block"><h3>减少重复安排拍摄</h3><p>已有商品模特图可用于延伸场景视频，供详情页、种草或系列内容选择。把重复约人、换场和补拍留给确有必要的镜头。</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="uses" aria-labelledby="uses-title">
+    <h2 id="uses-title">按内容任务选择呈现方式</h2>
+    <p class="section-lead">同一组素材根据投放位置调节重点。</p>
+    <div class="blocks">
+      <article class="application"><h3>商品上新与详情页</h3><p>给关键细节留足时间，补足静态图里看不到的走动、垂坠和穿着比例。</p></article>
+      <article class="application"><h3>日常种草与通勤专题</h3><p>用咖啡馆、写字楼和机场交代穿着情境，给用户一个容易代入的搭配思路。</p></article>
+      <article class="application"><h3>一款多穿与搭配合集</h3><p>用同一空间的连续换装，或双人同框，交代一款商品在多套造型中的不同搭法。</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="cases" aria-labelledby="cases-title">
+    <h2 id="cases-title">成片案例</h2>
+    <p class="section-lead">每组左边是参考原片，右边是复刻成片。点开对照场景、运镜与穿搭呈现。</p>
+    <div class="group-list"><section class="group" aria-labelledby="group-0"><div class="group-heading"><h3 id="group-0">裙装展示</h3><span class="group-note">6 条成片</span></div><div class="cards">
+<article class="case"><div class="comparison" aria-label="咖色短外套与深色泡泡裙视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="咖色短外套与深色泡泡裙 · 参考原片" controls playsinline preload="none" poster="assets/img/img_01_78b43b.jpg" src="assets/video/vid_01_d8b039.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放咖色短外套与深色泡泡裙 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="咖色短外套与深色泡泡裙 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_02_c56fc9.jpg" src="assets/video/vid_02_8e59bf.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放咖色短外套与深色泡泡裙 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">商场橱窗</p><h3>咖色短外套与深色泡泡裙</h3><p class="case-copy">在玻璃店面和街边光线之间转换，重点看短外套与深色裙摆如何形成上下比例。</p><p class="fit"><b>适合</b>款式上新、半裙穿搭</p></div></article>
+<article class="case"><div class="comparison" aria-label="浅绿针织与魔术裙视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="浅绿针织与魔术裙 · 参考原片" controls playsinline preload="none" poster="assets/img/img_03_b3f05d.jpg" src="assets/video/vid_03_bc0978.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放浅绿针织与魔术裙 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="浅绿针织与魔术裙 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_04_098f24.jpg" src="assets/video/vid_04_7e9bac.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放浅绿针织与魔术裙 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">商品细节展示</p><h3>浅绿针织与魔术裙</h3><p class="case-copy">浅色背景让深色裙装更易辨认。镜头从腰线收至裙摆，留住原有大褶，让商品详情能补上实穿动态。</p><p class="fit"><b>适合</b>商品详情、裙摆细节</p></div></article>
+<article class="case"><div class="comparison" aria-label="酒红针织与魔术裙视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="酒红针织与魔术裙 · 参考原片" controls playsinline preload="none" poster="assets/img/img_05_933376.jpg" src="assets/video/vid_05_993c3f.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放酒红针织与魔术裙 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="酒红针织与魔术裙 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_06_ea5469.jpg" src="assets/video/vid_06_b5382e.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放酒红针织与魔术裙 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">电梯厅轮廓</p><h3>酒红针织与魔术裙</h3><p class="case-copy">走廊的纵深适合对照全身比例。站停和小幅换重心带出裙身轮廓，斜前方近景保留针织、格纹外搭与黑裙的层次。</p><p class="fit"><b>适合</b>秋冬裙装、通勤造型</p></div></article>
+<article class="case"><div class="comparison" aria-label="橄榄绿外套与星空裙视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="橄榄绿外套与星空裙 · 参考原片" controls playsinline preload="none" poster="assets/img/img_07_ad13d9.jpg" src="assets/video/vid_07_d46ed9.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放橄榄绿外套与星空裙 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="橄榄绿外套与星空裙 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_08_89b540.jpg" src="assets/video/vid_08_bdc463.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放橄榄绿外套与星空裙 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">商场橱窗</p><h3>橄榄绿外套与星空裙</h3><p class="case-copy">从树影下走到店门阴影里，再回到玻璃橱窗前。绿外套与粉内搭维持色彩层次，靠近后可以看到深色裙面的小花纹。</p><p class="fit"><b>适合</b>细节种草、配色搭配</p></div></article>
+<article class="case"><div class="comparison" aria-label="灰色收腰开衫与星空裙视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="灰色收腰开衫与星空裙 · 参考原片" controls playsinline preload="none" poster="assets/img/img_09_85a0e1.jpg" src="assets/video/vid_09_8e34fa.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放灰色收腰开衫与星空裙 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="灰色收腰开衫与星空裙 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_10_0d648e.jpg" src="assets/video/vid_10_54847b.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放灰色收腰开衫与星空裙 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">店门口三镜 · 成片节选</p><h3>灰色收腰开衫与星空裙</h3><p class="case-copy">从街边较近的裙面镜头切到木门前的全身。可以看到原有刺绣、裙长和酒红肩包怎样留在同一套搭配里。</p><p class="fit"><b>适合</b>街边种草、刺绣裙的全身比例</p></div></article>
+<article class="case"><div class="comparison" aria-label="石墨灰短外套与长裙视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="石墨灰短外套与长裙 · 参考原片" controls playsinline preload="none" poster="assets/img/img_11_b4913e.jpg" src="assets/video/vid_11_7abfaf.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放石墨灰短外套与长裙 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="石墨灰短外套与长裙 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_12_c28035.jpg" src="assets/video/vid_12_f4864b.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放石墨灰短外套与长裙 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">商场挑高走廊</p><h3>石墨灰短外套与长裙</h3><p class="case-copy">浅灰石墙把外套和深色裙装的边缘托出来。人物往前走时，短外套落点、长裙垂坠和步态都能在一条里看见。</p><p class="fit"><b>适合</b>廓形展示、城市通勤</p></div></article>
+</div></section>
+<section class="group" aria-labelledby="group-1"><div class="group-heading"><h3 id="group-1">探店日常</h3><span class="group-note">5 条成片</span></div><div class="cards">
+<article class="case"><div class="comparison" aria-label="红色短外套与长靴视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="红色短外套与长靴 · 参考原片" controls playsinline preload="none" poster="assets/img/img_13_432715.jpg" src="assets/video/vid_13_b8a6da.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放红色短外套与长靴 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="红色短外套与长靴 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_14_ebab3f.jpg" src="assets/video/vid_14_dfc796.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放红色短外套与长靴 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">咖啡馆外摆</p><h3>红色短外套与长靴</h3><p class="case-copy">在水泥步道、木椅和店外绿植旁走动，让红色外套保持清楚，同时交代短裙与长靴的搭配比例。</p><p class="fit"><b>适合</b>主推色呈现、日常种草</p></div></article>
+<article class="case"><div class="comparison" aria-label="灰色金扣短外套与黑裙视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="灰色金扣短外套与黑裙 · 参考原片" controls playsinline preload="none" poster="assets/img/img_15_ec30d2.jpg" src="assets/video/vid_15_1c643a.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放灰色金扣短外套与黑裙 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="灰色金扣短外套与黑裙 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_16_4f2db2.jpg" src="assets/video/vid_16_dd719e.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放灰色金扣短外套与黑裙 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">暖光选物店</p><h3>灰色金扣短外套与黑裙</h3><p class="case-copy">暖木展柜建立室内氛围，镜头靠近后看见金扣、胸针和外套纹理。保留黑裙与格纹搭配，让画面仍以服装为主。</p><p class="fit"><b>适合</b>短外套上新、探店种草</p></div></article>
+<article class="case"><div class="comparison" aria-label="石墨灰短外套与短裙视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="石墨灰短外套与短裙 · 参考原片" controls playsinline preload="none" poster="assets/img/img_17_ade11a.jpg" src="assets/video/vid_17_e97fe6.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放石墨灰短外套与短裙 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="石墨灰短外套与短裙 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_18_d98cfd.jpg" src="assets/video/vid_18_4d7e9b.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放石墨灰短外套与短裙 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">咖啡馆木椅</p><h3>石墨灰短外套与短裙</h3><p class="case-copy">由绿植和店外木椅交代日常场景，用站立和走动展示短外套、短裙、鞋袜和手包组合出的完整造型。</p><p class="fit"><b>适合</b>整套穿搭、氛围种草</p></div></article>
+<article class="case"><div class="comparison" aria-label="燕麦色外套与长靴视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="燕麦色外套与长靴 · 参考原片" controls playsinline preload="none" poster="assets/img/img_19_47e14c.jpg" src="assets/video/vid_19_7528b7.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放燕麦色外套与长靴 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="燕麦色外套与长靴 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_20_e47608.jpg" src="assets/video/vid_20_bc7d08.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放燕麦色外套与长靴 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">书店氛围感</p><h3>燕麦色外套与长靴</h3><p class="case-copy">书架、木色陈列和浅色走道形成低饱和背景。人物的慢动作让视线停在短外套、短裤和长靴的层次上。</p><p class="fit"><b>适合</b>轻通勤、秋冬叠穿</p></div></article>
+<article class="case"><div class="comparison" aria-label="浅灰外套与奶白阔腿裤视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="浅灰外套与奶白阔腿裤 · 参考原片" controls playsinline preload="none" poster="assets/img/img_21_efbffa.jpg" src="assets/video/vid_21_8514a0.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放浅灰外套与奶白阔腿裤 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="浅灰外套与奶白阔腿裤 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_22_6f891d.jpg" src="assets/video/vid_22_5886ae.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放浅灰外套与奶白阔腿裤 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">咖啡馆窗边</p><h3>浅灰外套与奶白阔腿裤</h3><p class="case-copy">自然窗光让浅灰和奶白的颜色分得开。靠窗停留和侧前方镜头同时照顾上装层次与阔腿裤的长线条。</p><p class="fit"><b>适合</b>浅色叠穿、日常通勤</p></div></article>
+</div></section>
+<section class="group" aria-labelledby="group-2"><div class="group-heading"><h3 id="group-2">都市通勤</h3><span class="group-note">4 条成片</span></div><div class="cards">
+<article class="case"><div class="comparison" aria-label="碳灰外套与长靴视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="碳灰外套与长靴 · 参考原片" controls playsinline preload="none" poster="assets/img/img_23_2b391c.jpg" src="assets/video/vid_23_ad7d49.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放碳灰外套与长靴 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="碳灰外套与长靴 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_24_dc3b5a.jpg" src="assets/video/vid_24_972e67.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放碳灰外套与长靴 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">商务楼广场</p><h3>碳灰外套与长靴</h3><p class="case-copy">玻璃幕墙清理了画面背景，人物步行与停步之间可以同时看清外套下摆、短裤和靴筒的比例。</p><p class="fit"><b>适合</b>通勤系列、版型展示</p></div></article>
+<article class="case"><div class="comparison" aria-label="灰色短外套与牛仔裤视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="灰色短外套与牛仔裤 · 参考原片" controls playsinline preload="none" poster="assets/img/img_25_5eb321.jpg" src="assets/video/vid_25_27ada3.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放灰色短外套与牛仔裤 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="灰色短外套与牛仔裤 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_26_bae492.jpg" src="assets/video/vid_26_f37cdd.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放灰色短外套与牛仔裤 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">地下车库连廊</p><h3>灰色短外套与牛仔裤</h3><p class="case-copy">从有纵深的玻璃门边走近，日常视角让外套衣长、牛仔裤裤型和手包出现在同一个完整穿搭里。</p><p class="fit"><b>适合</b>职场日常、休闲通勤</p></div></article>
+<article class="case"><div class="comparison" aria-label="蓝衬衫与灰背心视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="蓝衬衫与灰背心 · 参考原片" controls playsinline preload="none" poster="assets/img/img_27_6521c3.jpg" src="assets/video/vid_27_d1a349.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放蓝衬衫与灰背心 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="蓝衬衫与灰背心 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_28_976701.jpg" src="assets/video/vid_28_74ab06.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放蓝衬衫与灰背心 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">教室门口</p><h3>蓝衬衫与灰背心</h3><p class="case-copy">教学楼木门为这套叠穿交代了工作场景。站停和两小步走动让衬衫、针织背心与短裙的搭法容易辨认。</p><p class="fit"><b>适合</b>教师穿搭、通勤系列</p></div></article>
+<article class="case"><div class="comparison" aria-label="紫丁香外套与灰色百褶裙视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="紫丁香外套与灰色百褶裙 · 参考原片" controls playsinline preload="none" poster="assets/img/img_07_ad13d9.jpg" src="assets/video/vid_07_d46ed9.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放紫丁香外套与灰色百褶裙 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="紫丁香外套与灰色百褶裙 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_29_33ead6.jpg" src="assets/video/vid_29_c1bcc9.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放紫丁香外套与灰色百褶裙 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">商场橱窗</p><h3>紫丁香外套与灰色百褶裙</h3><p class="case-copy">沿门店外侧停步、换机位。浅紫外套在较暗的背景前仍清楚，灰色百褶裙的层次也能随步伐看见。</p><p class="fit"><b>适合</b>换季配色、轻通勤</p></div></article>
+</div></section>
+<section class="group" aria-labelledby="group-3"><div class="group-heading"><h3 id="group-3">机场出行</h3><span class="group-note">3 条成片</span></div><div class="cards">
+<article class="case"><div class="comparison" aria-label="中灰长外套与阔腿裤视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="中灰长外套与阔腿裤 · 参考原片" controls playsinline preload="none" poster="assets/img/img_30_5bec7f.jpg" src="assets/video/vid_30_ef8219.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放中灰长外套与阔腿裤 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="中灰长外套与阔腿裤 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_31_f4475f.jpg" src="assets/video/vid_31_bc310e.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放中灰长外套与阔腿裤 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">机场口岸外</p><h3>中灰长外套与阔腿裤</h3><p class="case-copy">在商务车旁和航站楼檐下停步，把针织帽、长外套与阔腿裤放进完整的秋冬出行画面。</p><p class="fit"><b>适合</b>出行穿搭、长外套</p></div></article>
+<article class="case"><div class="comparison" aria-label="燕麦色外套与奶白阔腿裤视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="燕麦色外套与奶白阔腿裤 · 参考原片" controls playsinline preload="none" poster="assets/img/img_32_c0f732.jpg" src="assets/video/vid_32_b3c01e.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放燕麦色外套与奶白阔腿裤 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="燕麦色外套与奶白阔腿裤 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_33_e7e3c2.jpg" src="assets/video/vid_33_4fb4e0.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放燕麦色外套与奶白阔腿裤 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">玻璃幕墙候机区</p><h3>燕麦色外套与奶白阔腿裤</h3><p class="case-copy">候机区的自然窗光拉开衣身层次。让视线先落到浅色整套造型，再看外套落点与阔腿裤的比例。</p><p class="fit"><b>适合</b>机场种草、浅色搭配</p></div></article>
+<article class="case"><div class="comparison" aria-label="丁香紫外套与黑色中裙视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="丁香紫外套与黑色中裙 · 参考原片" controls playsinline preload="none" poster="assets/img/img_34_322641.jpg" src="assets/video/vid_34_60a78f.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放丁香紫外套与黑色中裙 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="丁香紫外套与黑色中裙 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_35_6b1f83.jpg" src="assets/video/vid_35_3dee79.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放丁香紫外套与黑色中裙 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">航站楼接送区</p><h3>丁香紫外套与黑色中裙</h3><p class="case-copy">车辆与航站楼入口交代出行环境，丁香紫与黑裙的色彩对比让主推上装在日光下辨识度更高。</p><p class="fit"><b>适合</b>主推色展示、换季出行</p></div></article>
+</div></section>
+<section class="group" aria-labelledby="group-4"><div class="group-heading"><h3 id="group-4">街边与户外</h3><span class="group-note">2 条成片</span></div><div class="cards">
+<article class="case"><div class="comparison" aria-label="蓝色上装与白裤视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="蓝色上装与白裤 · 参考原片" controls playsinline preload="none" poster="assets/img/img_36_76465d.jpg" src="assets/video/vid_36_55cfca.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放蓝色上装与白裤 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="蓝色上装与白裤 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_37_ee7834.jpg" src="assets/video/vid_37_16a9b9.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放蓝色上装与白裤 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">江边柳树</p><h3>蓝色上装与白裤</h3><p class="case-copy">沿临水步道给浅色裤装留出空间。环境光在蓝色上装和耳罩之间形成层次，能看出一套休闲穿法。</p><p class="fit"><b>适合</b>周末穿搭、室外种草</p></div></article>
+<article class="case"><div class="comparison" aria-label="粉色上装与奶白阔腿裤视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="粉色上装与奶白阔腿裤 · 参考原片" controls playsinline preload="none" poster="assets/img/img_38_af93d6.jpg" src="assets/video/vid_38_82c267.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放粉色上装与奶白阔腿裤 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="粉色上装与奶白阔腿裤 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_39_e0bf48.jpg" src="assets/video/vid_39_d6a065.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放粉色上装与奶白阔腿裤 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">草地与庭院</p><h3>粉色上装与奶白阔腿裤</h3><p class="case-copy">开阔绿地和庭院边缘衬出浅色叠穿，重点保留上装长度、宽裤轮廓和鞋的搭法。</p><p class="fit"><b>适合</b>周末出游、轻休闲</p></div></article>
+</div></section>
+<section class="group" aria-labelledby="group-5"><div class="group-heading"><h3 id="group-5">搭配系列</h3><span class="group-note">2 条成片</span></div><div class="cards">
+<article class="case"><div class="comparison" aria-label="同一条长裙的三套搭配视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="同一条长裙的三套搭配 · 参考原片" controls playsinline preload="none" poster="assets/img/img_40_605d6e.jpg" src="assets/video/vid_40_496233.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放同一条长裙的三套搭配 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="同一条长裙的三套搭配 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_41_00bdb5.jpg" src="assets/video/vid_41_c6beba.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放同一条长裙的三套搭配 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">推拉换装</p><h3>同一条长裙的三套搭配</h3><p class="case-copy">固定室内空间，浅蓝针织、浅灰外套和黑色长外套依次切换。观众可以在一条里比较不同上装与同一条长裙的比例。</p><p class="fit"><b>适合</b>一款多穿、搭配合集</p></div></article>
+<article class="case"><div class="comparison" aria-label="卡其与棕色外套双人穿搭视频对照"><figure class="clip"><div class="media"><video class="preview reference" aria-label="卡其与棕色外套双人穿搭 · 参考原片" controls playsinline preload="none" poster="assets/img/img_15_ec30d2.jpg" src="assets/video/vid_15_1c643a.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放卡其与棕色外套双人穿搭 · 参考原片"></button></div><figcaption>参考原片</figcaption></figure><figure class="clip"><div class="media"><video class="preview finished" aria-label="卡其与棕色外套双人穿搭 · 复刻成片" controls playsinline preload="none" poster="assets/img/img_42_f324e9.jpg" src="assets/video/vid_42_de67c7.mp4" controlsList="nodownload" disablePictureInPicture></video><button class="tap-play" type="button" aria-label="播放卡其与棕色外套双人穿搭 · 复刻成片"></button></div><figcaption>复刻成片</figcaption></figure></div>
+<div><p class="scene">暖光选物店</p><h3>卡其与棕色外套双人穿搭</h3><p class="case-copy">让两套造型在同一个空间并排呈现。左右两套服装、手提包与鞋袜各自保留，便于对照色调和搭配层次。</p><p class="fit"><b>适合</b>双人穿搭、系列内容</p></div></article>
+</div></section></div>
+  </section>
+</main>
+</div>
+<script>
+const caseCards = [...document.querySelectorAll(".case")];
+const videos = [...document.querySelectorAll(".case video")];
+for (const video of videos) {
+  const media = video.closest(".media");
+  media.querySelector("button").addEventListener("click", () => video.play().catch(() => video.focus()));
+  video.addEventListener("play", () => {
+    media.classList.add("has-played");
+    for (const other of videos) if (other !== video) other.pause();
+  });
+}
+for (const button of document.querySelectorAll(".feature-link")) {
+  const card = caseCards[Number(button.dataset.case)];
+  const video = card.querySelector(".finished");
+  const poster = new Image();
+  poster.alt = "";
+  poster.src = video.poster;
+  button.prepend(poster);
+  button.addEventListener("click", () => {
+    card.scrollIntoView({block: "center"});
+    video.play().catch(() => video.focus());
+  });
+}
+</script>
+</body>
+</html>

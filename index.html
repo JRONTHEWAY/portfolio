@@ -475,6 +475,11 @@ img, video {
 }
 
 .deck-enter:hover { background: var(--org); }
+.deck-actions { display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.deck-enter.deck-handbook { border-color: var(--org); background: rgba(255, 77, 0, 0.12); color: var(--org); }
+.deck-enter.deck-handbook:hover { background: var(--org); color: #fff; }
+.inline-handbook-link { color: var(--org); border-bottom: 1px dashed rgba(255, 77, 0, 0.55); font-weight: 600; transition: border-color 0.2s ease; }
+.inline-handbook-link:hover { border-bottom-color: var(--org); }
 
 @media (max-width: 860px) {
   .deck-head { flex-direction: column; align-items: flex-start; }
@@ -1044,7 +1049,10 @@ footer .fine { font-family: var(--font-mono); font-size: 11px; color: var(--dark
 
   <div class="deck-thesis rv">
     <p id="deckThesis">AI 模特零档期成本测款＋品类级高点击公式复刻：500+ 款色落地，主力渠道点击率增幅超 20%（约 +1.4pp）、客单同步提升。</p>
-    <a class="deck-enter" id="deckEnterBtn" href="#c01">进入该板块详情 ↓</a>
+    <div class="deck-actions">
+      <a class="deck-enter" id="deckEnterBtn" href="#c01">进入该板块详情 ↓</a>
+      <a class="deck-enter deck-handbook" href="video-handbook/" target="_blank" rel="noopener">跳转视频合作手册 ↗</a>
+    </div>
   </div>
 </section>
 
@@ -1217,7 +1225,7 @@ footer .fine { font-family: var(--font-mono); font-size: 11px; color: var(--dark
 
   <div class="ev-strip-label rv">
     <span>OWN AI VIDEO SHOWCASE · 自有品牌穿搭视频复刻成片（6 套精选模板 · 可直接点击播放）</span>
-    <span>CLICK TO PLAY</span>
+    <a class="inline-handbook-link" href="video-handbook/" target="_blank" rel="noopener">查看完整 22 条视频合作手册 ↗</a>
   </div>
   <div class="ev-grid-6 rv">
     <figure class="thumb-card">
