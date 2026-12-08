@@ -603,6 +603,22 @@ img, video {
 .ev-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .ev-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
+.ev-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ev-full-stack { display: flex; flex-direction: column; gap: 16px; }
+.sop-box { margin-top: 26px; padding: 20px 22px; border: 1px solid var(--line); background: var(--paper); }
+.sop-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.sop-head .sop-k { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; color: var(--org); font-weight: 600; }
+.sop-head h4 { font-size: clamp(18px, 1.8vw, 23px); font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
+.sop-head .sop-sub { font-size: 12.5px; color: var(--ink-muted); font-family: var(--font-mono); }
+.sop-4-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sop-card { border: 1px solid var(--line); border-top: 2px solid var(--org); background: var(--cream); padding: 15px 15px 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.sop-card .sno { font-family: var(--font-mono); font-size: 10.5px; color: var(--org); font-weight: 600; margin-bottom: 6px; letter-spacing: 0.08em; }
+.sop-card .st { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+.sop-card .sd { font-size: 12.5px; line-height: 1.65; color: var(--ink-body); }
+.sop-card .sdim { padding-top: 10px; border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.55; color: var(--ink-muted); }
+.sop-motto { margin-top: 14px; padding: 10px 14px; border-left: 2px solid var(--org); background: rgba(255, 77, 0, 0.05); font-size: 13px; font-weight: 600; color: var(--ink); }
+
+
 .thumb-card {
   border: 1px solid var(--line);
   background: var(--paper);
@@ -767,16 +783,17 @@ img, video {
 @media (max-width: 1150px) {
   .ev-grid-8-portrait { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ev-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .ev-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev-grid-4, .sop-4-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 860px) {
   .chap-head, .chap-split, .vs-grid { grid-template-columns: 1fr; }
-  .steps-3, .ev-grid-3 { grid-template-columns: 1fr; }
+  .steps-3, .ev-grid-3, .ev-grid-2 { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 540px) {
   .ev-grid-8-portrait, .ev-grid-6, .ev-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sop-4-grid { grid-template-columns: 1fr; }
   .vs-cols { grid-template-columns: 1fr; }
   .vs-arrow { transform: rotate(90deg); }
 }
@@ -1484,26 +1501,26 @@ footer .fine { font-family: var(--font-mono); font-size: 11px; color: var(--dark
       <div class="kick">05 / BESTSELLER & BRAND MARKETING</div>
       <h3>爆款包装与品牌整季操盘</h3>
     </div>
-    <p class="concl"><b>20+ 重点爆款</b>页面深度重塑，平均详情停留提升约 <b>5 秒</b>并推动全链转化优化，孵化直播间<b>百万级</b>成交单品、常青系列销量 <b>10 万+</b>；主导《品牌手册》视觉排版与 <b>27SS 四大 Campaign</b>，自然流阅读 <b>10 万+</b>。</p>
+    <p class="concl">建立<b>上新前→内容池→页面承接→直播手卡</b>四阶段爆款共频 SOP，重塑 <b>20+ 重点爆款</b>页面（停留平均 +5 秒），孵化直播间<b>百万级</b>成交单品、常青系列销量 <b>10 万+</b>；主导《品牌手册》与 <b>27SS 四大 Campaign</b>，自然流阅读 <b>10 万+</b>。</p>
   </div>
 
   <div class="chap-split rv">
     <div class="logic-block">
       <div class="logic-box">
         <div class="logic-lab">业务判断 · WHY & HOW</div>
-        <p class="logic-p">高客单女装既要单品打爆，也要品牌认知统一。单品端打破参数堆砌，围绕身高适配、场景痛点与信任实证做“前 30 秒最短说服”与多概念赛马；品牌端统一《SENTUBILA 品牌手册》视觉与五大生活矩阵，并以“官方品宣＋AI 种草引流”双矩阵撬动站外纯自然流增长。</p>
+        <p class="logic-p">高客单女装既要单品打爆，也要跨部门口径同频。上新前先把「三好魔术裙」「高智大衣」等核心产品的卖点、人群痛点与购买理由写进共享规范表，让主图、详情、搜索词与直播手卡讲同一个购买理由；品牌端统一《SENTUBILA 品牌手册》视觉与 27SS 双矩阵，撬动站外纯自然流增长。</p>
       </div>
 
       <div class="steps-3">
         <div class="step-item">
           <div class="step-no">STEP 01</div>
-          <div class="step-t">30 秒爆款包装＋赛马</div>
-          <div class="step-d">将说服逻辑前置浓缩至前 5 张主图，通过双主题＋双版本主图并行测出高转化方案。</div>
+          <div class="step-t">爆款规范四段共频</div>
+          <div class="step-d">上新前同步品牌、商品、运营、内容口径，形成 Sheet1–Sheet4 全链共享执行表。</div>
         </div>
         <div class="step-item">
           <div class="step-no">STEP 02</div>
-          <div class="step-t">高客单商品语义重构</div>
-          <div class="step-d">从“面料参数”转向“按身高与重要场面选款”，提升羊绒大衣、流光裙等单品信任感。</div>
+          <div class="step-t">30 秒包装与赛马测试</div>
+          <div class="step-d">前 5 张主图浓缩核心购买理由，大衣/裙装转向身高与场面选款，双主题赛马验证。</div>
         </div>
         <div class="step-item">
           <div class="step-no">STEP 03</div>
@@ -1515,7 +1532,7 @@ footer .fine { font-family: var(--font-mono); font-size: 11px; color: var(--dark
       <div class="kpi-inline">
         <div><div class="kn">百万级</div><div class="kt">单品直播间成交</div></div>
         <div><div class="kn">10 万+</div><div class="kt">常青爆款系列销量</div></div>
-        <div><div class="kn">平均 +5 秒</div><div class="kt">爆款详情停留提升</div></div>
+        <div><div class="kn">4 阶段 SOP</div><div class="kt">上新→页面→直播共频</div></div>
         <div><div class="kn">超 3 倍</div><div class="kt">27SS 自然流环比</div></div>
       </div>
     </div>
@@ -1523,49 +1540,149 @@ footer .fine { font-family: var(--font-mono); font-size: 11px; color: var(--dark
     <div class="data-card">
       <div class="dc-head">COMMERCIAL & BRAND PROOF · 爆款与品牌双引擎结果（已脱敏精确值）</div>
       <div class="data-row"><span class="dk">直播间单品「繁花三件套」</span><span class="dv">数千单 · 约两百万曝光</span><span class="dd">百万级成交</span></div>
-      <div class="data-row"><span class="dk">全店常青爆款「三好魔术裙」</span><span class="dv">主图＋详情全案迭代</span><span class="dd">10 万+ 件</span></div>
+      <div class="data-row"><span class="dk">全店常青爆款「三好魔术裙」</span><span class="dv">四段共频 SOP ＋ 全案迭代</span><span class="dd">10 万+ 件</span></div>
       <div class="data-row"><span class="dk">20+ 重点爆款平均表现</span><span class="dv">页面重构与停留表现</span><span class="dd">停留 +5s · 转化正向</span></div>
       <div class="data-row"><span class="dk">《品牌手册》体系排版</span><span class="dv">定位＋28–38 岁洞察</span><span class="dd">5 大风格矩阵</span></div>
       <div class="data-row"><span class="dk">27SS 四大 Campaign 矩阵</span><span class="dv">纯自然流冷启动（零刷量）</span><span class="dd">10 万+ 阅读</span></div>
     </div>
   </div>
 
+  <!-- Native 4-Stage x 4-Dimension SOP Framework -->
+  <div class="sop-box rv">
+    <div class="sop-head">
+      <div>
+        <div class="sop-k">BESTSELLER SOP SYSTEM · 单品爆款规范共频</div>
+        <h4>单品爆款规范共频：四个阶段，四个维度</h4>
+      </div>
+      <span class="sop-sub">BEFORE LAUNCH · CONTENT · PAGE & SEARCH · REVIEW & LIVE</span>
+    </div>
+    <div class="sop-4-grid">
+      <div class="sop-card">
+        <div>
+          <div class="sno">01 / BEFORE LAUNCH</div>
+          <div class="st">上新前方向同步</div>
+          <div class="sd">先统一产品为什么值得做、卖给谁、解决什么问题。</div>
+        </div>
+        <div class="sdim">维度：商品基础、核心用户、核心痛点、核心差异。</div>
+      </div>
+      <div class="sop-card">
+        <div>
+          <div class="sno">02 / CONTENT PLAN</div>
+          <div class="st">内容营销策划</div>
+          <div class="sd">把人设、需求、场景、生活样本提前整理成内容池。</div>
+        </div>
+        <div class="sdim">维度：开头方向、卖点方向、人群方向、搜索方向。</div>
+      </div>
+      <div class="sop-card">
+        <div>
+          <div class="sno">03 / PAGE & SEARCH</div>
+          <div class="st">详情页与搜索承接</div>
+          <div class="sd">主图、详情页、标题关键词要讲同一个购买理由。</div>
+        </div>
+        <div class="sdim">维度：详情逻辑、主图逻辑、搜索词、证据素材。</div>
+      </div>
+      <div class="sop-card">
+        <div>
+          <div class="sno">04 / REVIEW & LIVE</div>
+          <div class="st">数据反馈与直播手卡</div>
+          <div class="sd">上线后看数据，也把有效话术同步到直播和内容端。</div>
+        </div>
+        <div class="sdim">维度：点击、转化、评论反馈、直播话术。</div>
+      </div>
+    </div>
+    <div class="sop-motto">这套规范的意义是：爆款不是靠后期补救，而是从上新前就让品牌、商品、运营、内容共频。</div>
+  </div>
+
+  <!-- Tier A: Cross-team Execution Sheets -->
   <div class="ev-strip-label rv">
-    <span>MARKETING & BRAND ARCHIVE · 爆款实绩、详情全案、品牌手册与 27SS 操盘（8 组完整比例展示）</span>
+    <span>SOP EXECUTION SHEETS · 跨部门共享执行表（以常青爆款「三好魔术裙」为例 · 点击可放大看清每个字段）</span>
     <span>CLICK TO ZOOM</span>
   </div>
-  <div class="ev-grid-4 rv">
+  <div class="ev-full-stack rv">
     <figure class="thumb-card">
-      <div class="thumb-box ar-16x10 zoomable" data-cap="图 5-1 直播间单品「繁花三件套」百万级成交实证"><img src="assets/img/img_29_7b2a8f.jpg" alt="直播间百万单品成交"><span class="fig-zoom">放大 ⤢</span></div>
-      <figcaption><span>直播间百万单品成交</span><span class="thumb-ctr">百万级</span></figcaption>
+      <div class="thumb-box natural zoomable" data-cap="图 5-1 Sheet1 上新前跨部门共频表：统一心智、显瘦证据、裙长面料与问大家预设（已脱敏内部标识）"><img src="assets/img/img_41_3a3623.png" alt="Sheet1 上新共频执行表"><span class="fig-zoom">放大 ⤢</span></div>
+      <figcaption><span>图 5-1 Sheet1 · 上新前跨部门共频执行定义表（心智 / 显瘦 / 选择 / 搭配 / 面料 / 信任 P0 级统一）</span><span class="thumb-ctr">SHEET 01</span></figcaption>
+    </figure>
+    <div class="ev-grid-2">
+      <figure class="thumb-card">
+        <div class="thumb-box natural zoomable" data-cap="图 5-2 Sheet2 主图 5 张结构化执行表：每张主图的页面任务、大字、角标与承接疑虑"><img src="assets/img/img_42_c3a577.png" alt="Sheet2 主图5张执行表"><span class="fig-zoom">放大 ⤢</span></div>
+        <figcaption><span>图 5-2 Sheet2 · 主图 5 张结构化执行表</span><span class="thumb-ctr">MAIN IMAGE 5P</span></figcaption>
+      </figure>
+      <figure class="thumb-card">
+        <div class="thumb-box natural zoomable" data-cap="图 5-3 Sheet2 详情页 12 屏转化链路表：问大家信任破冰 → 系列封面 → 身材代入 → 实穿证言"><img src="assets/img/img_43_676ff3.png" alt="Sheet2 详情页12屏执行表"><span class="fig-zoom">放大 ⤢</span></div>
+        <figcaption><span>图 5-3 Sheet2 · 详情页 12 屏转化链路执行表</span><span class="thumb-ctr">DETAIL 12-SCREEN</span></figcaption>
+      </figure>
+      <figure class="thumb-card">
+        <div class="thumb-box natural zoomable" data-cap="图 5-4 Sheet4 拓展直播手卡表：从身材痛点、魔术原理到长度面料选择话术"><img src="assets/img/img_44_bfd2d4.png" alt="Sheet4 拓展直播手卡表"><span class="fig-zoom">放大 ⤢</span></div>
+        <figcaption><span>图 5-4 Sheet4 · 拓展直播手卡口径对照表</span><span class="thumb-ctr">LIVE SCRIPT</span></figcaption>
+      </figure>
+      <figure class="thumb-card">
+        <div class="thumb-box natural zoomable" data-cap="图 5-5 Sheet4 直播场景短句库：开播前30秒、试穿转身、报身高与催拍收口话术"><img src="assets/img/img_45_4a0272.png" alt="Sheet4 直播场景短句库"><span class="fig-zoom">放大 ⤢</span></div>
+        <figcaption><span>图 5-5 Sheet4 · 直播场景高频短句库</span><span class="thumb-ctr">LIVE PHRASES</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Tier B: Large Hero Bestseller Visual Cases -->
+  <div class="ev-strip-label rv">
+    <span>HERO BESTSELLER CASES · 标杆爆款主图与详情全案大画幅展示（三好魔术裙 · 山羊绒高智大衣 · 春夏爆款主图）</span>
+    <span>CLICK TO ZOOM</span>
+  </div>
+  <div class="ev-full-stack rv">
+    <figure class="thumb-card">
+      <div class="thumb-box natural zoomable" data-cap="图 5-6 常青爆款「三好魔术裙 · 秋冬版」完整主图与长详情全案 · 累计热销 66,000+ 件"><img src="assets/img/img_46_dc749f.jpg" alt="三好魔术裙秋冬版全案"><span class="fig-zoom">放大 ⤢</span></div>
+      <figcaption><span>图 5-6 常青爆款「三好魔术裙 · 秋冬版」主图＋长详情全案（销量口碑＋AI 面料功能 visual）</span><span class="thumb-ctr">66,000+ 件</span></figcaption>
     </figure>
     <figure class="thumb-card">
-      <div class="thumb-box ar-16x10 zoomable" data-cap="图 5-2 全店常青爆款「三好魔术裙」主图与详情全案 · 累计销量 10 万+"><img src="assets/img/img_30_d35b45.jpg" alt="全店爆款销量10万+"><span class="fig-zoom">放大 ⤢</span></div>
-      <figcaption><span>常青爆款主图与详情</span><span class="thumb-ctr">10 万+</span></figcaption>
+      <div class="thumb-box natural zoomable" data-cap="图 5-7 常青爆款「三好魔术裙 · 亚麻 2.0 版」完整主图与长详情全案 · 系列热销 30,000+ 件"><img src="assets/img/img_47_b82478.jpg" alt="三好魔术裙亚麻2.0全案"><span class="fig-zoom">放大 ⤢</span></div>
+      <figcaption><span>图 5-7 常青爆款「三好魔术裙 · 亚麻 2.0 版」主图＋长详情全案（口碑开篇＋AI 静物工艺质感）</span><span class="thumb-ctr">30,000+ 件</span></figcaption>
     </figure>
     <figure class="thumb-card">
-      <div class="thumb-box ar-16x10 zoomable" data-cap="图 5-3 高客单「山羊绒高智大衣」详情视觉全案"><img src="assets/img/img_31_26d7c6.jpg" alt="山羊绒高智大衣详情"><span class="fig-zoom">放大 ⤢</span></div>
-      <figcaption><span>山羊绒大衣高价值详情</span><span class="thumb-ctr">高客单</span></figcaption>
+      <div class="thumb-box natural zoomable" data-cap="图 5-8 高客单「山羊绒高智大衣」完整 6 列长详情视觉全案（10 年赛道背书 × 910g 实验论证 × 9 套通勤穿搭）"><img src="assets/img/img_48_ab5dff.jpg" alt="山羊绒高智大衣6列长详情"><span class="fig-zoom">放大 ⤢</span></div>
+      <figcaption><span>图 5-8 高客单「山羊绒高智大衣」6 列长详情全景全案（人生场面 × 羊绒羊毛纤维 × 910g 实验 × 职场 9 套搭配）</span><span class="thumb-ctr">HIGH-TICKET 6-COL</span></figcaption>
+    </figure>
+
+    <div class="ev-grid-2">
+      <figure class="thumb-card">
+        <div class="thumb-box natural zoomable" data-cap="图 5-9 高客单「山羊绒高智大衣」主图 5 图逻辑套系（人设首图＋全身搭配＋3 种长度对比＋剪裁工艺＋面料溯源）"><img src="assets/img/img_49_ce3ff6.jpg" alt="山羊绒高智大衣主图5张"><span class="fig-zoom">放大 ⤢</span></div>
+        <figcaption><span>图 5-9 高客单「山羊绒高智大衣」5 图逻辑套系</span><span class="thumb-ctr">5P SYSTEM</span></figcaption>
+      </figure>
+      <figure class="thumb-card">
+        <div class="thumb-box natural zoomable" data-cap="图 5-10 夏季常青「三好空调裤（天丝亚麻裤）」主图 5 图方法论（人群痛点＋长短对比＋多场景搭配＋面料凉感）"><img src="assets/img/img_50_25c66c.jpg" alt="天丝亚麻裤主图5张"><span class="fig-zoom">放大 ⤢</span></div>
+        <figcaption><span>图 5-10 夏季「三好空调裤」5 图方法论拆解</span><span class="thumb-ctr">5P SYSTEM</span></figcaption>
+      </figure>
+      <figure class="thumb-card">
+        <div class="thumb-box natural zoomable" data-cap="图 5-11 夏季爆款「天丝小凉衫」主图 5 图方法论（领型对比＋4 合 1 穿搭＋AI 空气感面料主图）"><img src="assets/img/img_51_2118ab.jpg" alt="天丝小凉衫主图5张"><span class="fig-zoom">放大 ⤢</span></div>
+        <figcaption><span>图 5-11 夏季「天丝小凉衫」5 图方法论拆解</span><span class="thumb-ctr">5P SYSTEM</span></figcaption>
+      </figure>
+      <figure class="thumb-card">
+        <div class="thumb-box natural zoomable" data-cap="图 5-12 直播间单品「繁花三件套」百万级成交实证"><img src="assets/img/img_29_7b2a8f.jpg" alt="直播间百万单品成交"><span class="fig-zoom">放大 ⤢</span></div>
+        <figcaption><span>图 5-12 直播间百万级单品「繁花三件套」成交实证</span><span class="thumb-ctr">百万级</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Tier C: Testing, Semantics & Brand Campaign Archive -->
+  <div class="ev-strip-label rv">
+    <span>TESTING, SEMANTICS & BRAND ARCHIVE · 赛马测试、语义重构、《品牌手册》与 27SS 操盘（大图双栏展示）</span>
+    <span>CLICK TO ZOOM</span>
+  </div>
+  <div class="ev-grid-2 rv">
+    <figure class="thumb-card">
+      <div class="thumb-box natural zoomable" data-cap="图 5-13 双主题＋双版本五图赛马实操（月光小白裙 vs 度假仙女裙）"><img src="assets/img/img_33_d0b55e.jpg" alt="双主题双版本主图赛马"><span class="fig-zoom">放大 ⤢</span></div>
+      <figcaption><span>图 5-13 双主题主图赛马实操</span><span class="thumb-ctr">A/B 测试</span></figcaption>
     </figure>
     <figure class="thumb-card">
-      <div class="thumb-box ar-16x10 zoomable" data-cap="图 5-4 夏季爆款「鱼姬流光裙」详情视觉全案（分身高选款与面料光感）"><img src="assets/img/img_32_70724f.jpg" alt="鱼姬流光裙详情"><span class="fig-zoom">放大 ⤢</span></div>
-      <figcaption><span>鱼姬流光裙详情全案</span><span class="thumb-ctr">夏季爆款</span></figcaption>
+      <div class="thumb-box natural zoomable" data-cap="图 5-14 AI 商品语义重构：大衣高频场景与痛点决策表"><img src="assets/img/img_34_3fe90f.jpg" alt="AI 商品语义重构表"><span class="fig-zoom">放大 ⤢</span></div>
+      <figcaption><span>图 5-14 AI 商品语义重构矩阵</span><span class="thumb-ctr">语义重构</span></figcaption>
     </figure>
     <figure class="thumb-card">
-      <div class="thumb-box ar-16x10 zoomable" data-cap="图 5-5 双主题＋双版本五图赛马实操（月光小白裙 vs 度假仙女裙）"><img src="assets/img/img_33_d0b55e.jpg" alt="双主题双版本主图赛马"><span class="fig-zoom">放大 ⤢</span></div>
-      <figcaption><span>双主题主图赛马实操</span><span class="thumb-ctr">A/B 测试</span></figcaption>
+      <div class="thumb-box natural zoomable" data-cap="图 5-15 《品牌手册》源起、定位与人群洞察排版（P01–P09）"><img src="assets/img/img_35_bf569a.jpg" alt="品牌手册排版"><span class="fig-zoom">放大 ⤢</span></div>
+      <figcaption><span>图 5-15 《品牌手册》定位排版</span><span class="thumb-ctr">P01–P09</span></figcaption>
     </figure>
     <figure class="thumb-card">
-      <div class="thumb-box ar-16x10 zoomable" data-cap="图 5-6 AI 商品语义重构：大衣高频场景与痛点决策表"><img src="assets/img/img_34_3fe90f.jpg" alt="AI 商品语义重构表"><span class="fig-zoom">放大 ⤢</span></div>
-      <figcaption><span>AI 商品语义重构矩阵</span><span class="thumb-ctr">语义重构</span></figcaption>
-    </figure>
-    <figure class="thumb-card">
-      <div class="thumb-box ar-16x10 zoomable" data-cap="图 5-7 《品牌手册》源起、定位与人群洞察排版（P01–P09）"><img src="assets/img/img_35_bf569a.jpg" alt="品牌手册排版"><span class="fig-zoom">放大 ⤢</span></div>
-      <figcaption><span>《品牌手册》定位排版</span><span class="thumb-ctr">P01–P09</span></figcaption>
-    </figure>
-    <figure class="thumb-card">
-      <div class="thumb-box ar-16x10 zoomable" data-cap="图 5-8 27SS 春季四大核心 Campaign 视觉波段总览"><img src="assets/img/img_36_727da0.jpg" alt="27SS 四大 Campaign 总览"><span class="fig-zoom">放大 ⤢</span></div>
-      <figcaption><span>27SS 四大 Campaign</span><span class="thumb-ctr">10 万+阅读</span></figcaption>
+      <div class="thumb-box natural zoomable" data-cap="图 5-16 27SS 春季四大核心 Campaign 视觉波段总览"><img src="assets/img/img_36_727da0.jpg" alt="27SS 四大 Campaign 总览"><span class="fig-zoom">放大 ⤢</span></div>
+      <figcaption><span>图 5-16 27SS 四大 Campaign</span><span class="thumb-ctr">10 万+阅读</span></figcaption>
     </figure>
   </div>
 </section>
